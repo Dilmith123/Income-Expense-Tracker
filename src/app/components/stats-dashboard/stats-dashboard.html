@@ -1,0 +1,175 @@
+<div class="stats-dashboard">
+  <nz-spin [nzSpinning]="loading" nzTip="Loading...">
+    
+    <!-- Page Header -->
+    <nz-page-header class="site-page-header" nzTitle="Financial Dashboard" nzSubtitle="Overview of your income and expenses">
+    </nz-page-header>
+
+    <!-- Statistics Cards -->
+    <div nz-row [nzGutter]="16" class="stats-cards">
+      
+      <!-- Total Income Card -->
+      <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="8" [nzLg]="6">
+        <nz-card nzHoverable>
+          <nz-statistic
+            [nzValue]="(stats?.income || 0)"
+            [nzTitle]="'Total Income'"
+            [nzPrefix]="prefixTplIncome"
+            [nzValueStyle]="{ color: '#3f8600' }">
+          </nz-statistic>
+          <ng-template #prefixTplIncome>
+            <span nz-icon nzType="arrow-up" nzTheme="outline"></span>
+          </ng-template>
+        </nz-card>
+      </div>
+
+      <!-- Total Expense Card -->
+      <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="8" [nzLg]="6">
+        <nz-card nzHoverable>
+          <nz-statistic
+            [nzValue]="(stats?.expense || 0)"
+            [nzTitle]="'Total Expense'"
+            [nzPrefix]="prefixTplExpense"
+            [nzValueStyle]="{ color: '#cf1322' }">
+          </nz-statistic>
+          <ng-template #prefixTplExpense>
+            <span nz-icon nzType="arrow-down" nzTheme="outline"></span>
+          </ng-template>
+        </nz-card>
+      </div>
+
+      <!-- Balance Card -->
+      <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="8" [nzLg]="6">
+        <nz-card nzHoverable>
+          <nz-statistic
+            [nzValue]="(stats?.balance || 0)"
+            [nzTitle]="'Balance'"
+            [nzPrefix]="prefixTplBalance"
+            [nzValueStyle]="{ color: stats && stats.balance >= 0 ? '#3f8600' : '#cf1322' }">
+          </nz-statistic>
+          <ng-template #prefixTplBalance>
+            <span nz-icon [nzType]="stats && stats.balance >= 0 ? 'smile' : 'frown'" nzTheme="outline"></span>
+          </ng-template>
+        </nz-card>
+      </div>
+
+      <!-- Min/Max Income Card -->
+      <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="8" [nzLg]="6">
+        <nz-card nzHoverable nzTitle="Income Range">
+          <div class="range-stats">
+            <div class="range-item">
+              <span class="range-label">Min:</span>
+              <span class="range-value income">${{ stats?.minIncome || 0 | number:'1.2-2' }}</span>
+            </div>
+            <nz-divider></nz-divider>
+            <div class="range-item">
+              <span class="range-label">Max:</span>
+              <span class="range-value income">${{ stats?.maxIncome || 0 | number:'1.2-2' }}</span>
+            </div>
+          </div>
+        </nz-card>
+      </div>
+
+      <!-- Min/Max Expense Card -->
+      <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="8" [nzLg]="6">
+        <nz-card nzHoverable nzTitle="Expense Range">
+          <div class="range-stats">
+            <div class="range-item">
+              <span class="range-label">Min:</span>
+              <span class="range-value expense">${{ stats?.minExpense || 0 | number:'1.2-2' }}</span>
+            </div>
+            <nz-divider></nz-divider>
+            <div class="range-item">
+              <span class="range-label">Max:</span>
+              <span class="range-value expense">${{ stats?.maxExpense || 0 | number:'1.2-2' }}</span>
+            </div>
+          </div>
+        </nz-card>
+      </div>
+    </div>
+
+    <!-- Latest Transactions -->
+    <div nz-row [nzGutter]="16" class="latest-transactions">
+      
+      <!-- Latest Income -->
+      <div nz-col [nzXs]="24" [nzMd]="12">
+        <nz-card nzTitle="Latest Income" [nzExtra]="extraTemplateIncome">
+          <ng-template #extraTemplateIncome>
+            <span nz-icon nzType="dollar" nzTheme="outline" style="color: #52c41a;"></span>
+          </ng-template>
+          
+          <div *ngIf="stats?.latestIncome; else noIncome">
+            <nz-descriptions [nzColumn]="1" nzBordered nzSize="small">
+              <nz-descriptions-item nzTitle="Title">{{ stats!.latestIncome!.title }}</nz-descriptions-item>
+              <nz-descriptions-item nzTitle="Amount">
+                <nz-tag nzColor="success">${{ stats!.latestIncome!.amount | number:'1.2-2' }}</nz-tag>
+              </nz-descriptions-item>
+              <nz-descriptions-item nzTitle="Date">{{ stats!.latestIncome!.date | date:'medium' }}</nz-descriptions-item>
+              <nz-descriptions-item nzTitle="Category">
+                <nz-tag nzColor="blue">{{ stats!.latestIncome!.category }}</nz-tag>
+              </nz-descriptions-item>
+              <nz-descriptions-item nzTitle="Description" *ngIf="stats!.latestIncome!.description">
+                {{ stats!.latestIncome!.description }}
+              </nz-descriptions-item>
+            </nz-descriptions>
+          </div>
+          
+          <ng-template #noIncome>
+            <nz-empty nzNotFoundContent="No income records yet"></nz-empty>
+          </ng-template>
+        </nz-card>
+      </div>
+
+      <!-- Latest Expense -->
+      <div nz-col [nzXs]="24" [nzMd]="12">
+        <nz-card nzTitle="Latest Expense" [nzExtra]="extraTemplateExpense">
+          <ng-template #extraTemplateExpense>
+            <span nz-icon nzType="shopping" nzTheme="outline" style="color: #ff4d4f;"></span>
+          </ng-template>
+          
+          <div *ngIf="stats?.latestExpense; else noExpense">
+            <nz-descriptions [nzColumn]="1" nzBordered nzSize="small">
+              <nz-descriptions-item nzTitle="Title">{{ stats!.latestExpense!.title }}</nz-descriptions-item>
+              <nz-descriptions-item nzTitle="Amount">
+                <nz-tag nzColor="error">${{ stats!.latestExpense!.amount | number:'1.2-2' }}</nz-tag>
+              </nz-descriptions-item>
+              <nz-descriptions-item nzTitle="Date">{{ stats!.latestExpense!.date | date:'medium' }}</nz-descriptions-item>
+              <nz-descriptions-item nzTitle="Category">
+                <nz-tag nzColor="orange">{{ stats!.latestExpense!.category }}</nz-tag>
+              </nz-descriptions-item>
+              <nz-descriptions-item nzTitle="Description" *ngIf="stats!.latestExpense!.description">
+                {{ stats!.latestExpense!.description }}
+              </nz-descriptions-item>
+            </nz-descriptions>
+          </div>
+          
+          <ng-template #noExpense>
+            <nz-empty nzNotFoundContent="No expense records yet"></nz-empty>
+          </ng-template>
+        </nz-card>
+      </div>
+    </div>
+
+    <!-- Chart Section -->
+    <div class="chart-section">
+      <nz-card nzTitle="Income vs Expense Trend (Last 28 Days)" [nzExtra]="chartExtra">
+        <ng-template #chartExtra>
+          <button nz-button nzType="default" nzSize="small" (click)="loadDashboard()">
+            <span nz-icon nzType="reload" nzTheme="outline"></span>
+            Refresh
+          </button>
+        </ng-template>
+        
+        <div class="chart-container">
+          <canvas baseChart
+            [datasets]="lineChartData.datasets"
+            [labels]="lineChartData.labels"
+            [options]="lineChartOptions"
+            [type]="lineChartType">
+          </canvas>
+        </div>
+      </nz-card>
+    </div>
+
+  </nz-spin>
+</div>

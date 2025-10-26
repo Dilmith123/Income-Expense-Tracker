@@ -1,0 +1,94 @@
+.stats-dashboard {
+  padding: 24px;
+  background: #f0f2f5;
+  min-height: 100vh;
+
+  .site-page-header {
+    background: #fff;
+    margin-bottom: 24px;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.09);
+  }
+
+  .stats-cards {
+    margin-bottom: 24px;
+
+    nz-card {
+      height: 100%;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.09);
+      transition: all 0.3s ease;
+
+      &:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        transform: translateY(-2px);
+      }
+    }
+
+    .range-stats {
+      .range-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 4px 0;
+
+        .range-label {
+          font-weight: 500;
+          color: rgba(0, 0, 0, 0.65);
+        }
+
+        .range-value {
+          font-size: 16px;
+          font-weight: 600;
+
+          &.income {
+            color: #3f8600;
+          }
+
+          &.expense {
+            color: #cf1322;
+          }
+        }
+      }
+
+      nz-divider {
+        margin: 8px 0;
+      }
+    }
+  }
+
+  .latest-transactions {
+    margin-bottom: 24px;
+
+    nz-card {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.09);
+      height: 100%;
+
+      ::ng-deep .ant-card-head {
+        background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+      }
+    }
+  }
+
+  .chart-section {
+    nz-card {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.09);
+    }
+
+    .chart-container {
+      position: relative;
+      height: 400px;
+      padding: 16px;
+
+      @media (max-width: 768px) {
+        height: 300px;
+      }
+    }
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 576px) {
+  .stats-dashboard {
+    padding: 12px;
+  }
+}
